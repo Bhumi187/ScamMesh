@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    font-variant-numeric: tabular-nums;
+  }
+
+  body {
+    @apply bg-base-950 text-slate-200 font-sans;
+  }
+
+  h1, h2 {
+    @apply font-display tracking-tight;
+  }
+
+  main h1 {
+    @apply text-3xl sm:text-4xl;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  ::selection {
+    @apply bg-accent-500/30 text-white;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.base.600') transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    @apply bg-base-600 rounded-full;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-base-900 border border-base-700 rounded-md transition-colors hover:border-base-600;
+  }
+
+  .input {
+    @apply w-full bg-base-800/70 border border-base-600/70 rounded px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-accent-500/70 focus:ring-2 focus:ring-accent-500/20;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded px-4 py-2.5 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-base-950 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-500 text-base-950 hover:bg-accent-400 focus:ring-accent-500/50;
+  }
+
+  .btn-secondary {
+    @apply btn bg-base-700/70 text-slate-100 hover:bg-base-600 border border-base-600/80 focus:ring-accent-500/50;
+  }
+
+  .btn-ghost {
+    @apply btn text-slate-300 hover:text-white hover:bg-base-700/50 focus:ring-accent-500/40;
+  }
+
+  .btn-danger {
+    @apply btn bg-danger-500/10 text-danger-300 border border-danger-500/30 hover:bg-danger-500/20 focus:ring-danger-500/40;
+  }
+}
+
+.react-flow__attribution {
+  display: none;
+}
